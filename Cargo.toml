@@ -1,0 +1,20 @@
+[package]
+name         = "trace-core"
+version      = "0.1.0"
+edition      = "2024"
+rust-version = "1.92"
+license      = "Apache-2.0 OR MIT"
+authors      = ["Henrik Ma Johansson <dahankzter@gmail.com>"]
+repository   = "https://github.com/slipstreamhq/trace-core"
+readme       = "README.md"
+description  = "Pure-Rust, #![no_std] + alloc, #![forbid(unsafe_code)] W3C Trace Context Level 1 (traceparent) core: byte-safe parser/formatter, 25-byte wire codec, shared thread-local task scoping, and optional http::HeaderMap extraction/injection."
+keywords     = ["w3c", "trace-context", "traceparent", "observability", "no-std"]
+categories   = ["development-tools::profiling", "network-programming", "no-std"]
+
+[features]
+default = []
+std     = []
+http    = ["std", "dep:http"]
+
+[dependencies]
+http = { version = "1", optional = true }
